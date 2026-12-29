@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>숫자 카운터</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f4f6f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    }
+
+    .counter-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 28px 32px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn {
+      width: 64px;
+      height: 64px;
+      border: none;
+      border-radius: 16px;
+      font-size: 32px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.94);
+    }
+
+    .btn-minus {
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+
+    .btn-minus:hover {
+      background-color: #fecaca;
+    }
+
+    .btn-plus {
+      background-color: #dbeafe;
+      color: #2563eb;
+    }
+
+    .btn-plus:hover {
+      background-color: #bfdbfe;
+    }
+
+    .number-box {
+      min-width: 140px;
+      height: 76px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      font-size: 40px;
+      font-weight: 700;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="counter-container">
+    <button type="button" class="btn btn-minus" id="btn-minus" aria-label="1 감소">-</button>
+    <div class="number-box" id="number-display">0</div>
+    <button type="button" class="btn btn-plus" id="btn-plus" aria-label="1 증가">+</button>
+  </div>
+
+  <script>
+    let count = 0;
+
+    const numberDisplay = document.getElementById("number-display");
+    const btnPlus = document.getElementById("btn-plus");
+    const btnMinus = document.getElementById("btn-minus");
+
+    function render() {
+      numberDisplay.textContent = count;
+    }
+
+    btnPlus.addEventListener("click", () => {
+      count += 1;
+      render();
+    });
+
+    btnMinus.addEventListener("click", () => {
+      count -= 1;
+      render();
+    });
+  </script>
+</body>
+</html>
